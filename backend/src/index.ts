@@ -98,6 +98,47 @@ app.post('/api/clear-session', (req: Request, res: Response) => {
   });
 });
 
+app.post('/api/survey', async (req: Request, res: Response) => {
+  try {
+    const { rating, category, comments, context, timestamp } = req.body;
+    
+    // Validate required fields
+    if (!rating || !category) {
+      return res.status(400).json({
+        error: 'Rating and category are required',
+      });
+    }
+
+    // Log survey data (in production, save to database)
+    const surveyData = {
+      rating,
+      category,
+      comments: comments || '',
+      context: context || {},
+      timestamp: timestamp || new Date().toISOString(),
+      sentiment: rating >= 4 ? 'positive' : rating >= 3 ? 'neutral' : 'negative'
+    };
+
+    console.log('Survey submitted:', JSON.stringify(surveyData, null, 2));
+
+    // TODO: Save to database
+    // await db.surveys.insert(surveyData);
+
+    res.json({
+      success: true,
+      message: 'Survey submitted successfully',
+      data: surveyData,
+      timestamp: new Date().toISOString(),
+    });
+  } catch (error: any) {
+    console.error('Survey submission error:', error);
+    res.status(500).json({
+      error: 'An error occurred while submitting survey',
+      details: error.message,
+    });
+  }
+});
+
 app.listen(PORT, () => {
   console.log(`🚀 Backend server is running on http://localhost:${PORT}`);
   console.log(`📡 API endpoints:`);
