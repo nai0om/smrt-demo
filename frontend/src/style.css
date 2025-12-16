@@ -73,6 +73,31 @@ body {
   border-bottom: 3px solid var(--smrt-red-dark);
 }
 
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-links {
+  display: flex;
+  gap: 10px;
+}
+
+.dashboard-link {
+  color: white;
+  text-decoration: none;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  font-size: 14px;
+  transition: background 0.3s;
+}
+
+.dashboard-link:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
 .chat-header h1 {
   font-size: 24px;
   font-weight: 700;
@@ -494,6 +519,82 @@ body {
 .submit-survey-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+/* Complaint Form Styles */
+.complaint-modal {
+  max-width: 600px;
+}
+
+.complaint-header {
+  background: #D42E12;
+}
+
+.complaint-intro {
+  background: #fff5f5;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border-left: 4px solid #D42E12;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.complaint-modal input,
+.complaint-modal select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+  background: white;
+}
+
+.complaint-modal input:focus,
+.complaint-modal select:focus {
+  border-color: var(--smrt-red);
+}
+
+.complaint-modal select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  padding-right: 40px;
+}
+
+.required {
+  color: var(--smrt-red);
+  font-weight: bold;
+}
+
+.complaint-note {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+.contact-note {
+  font-size: 13px;
+  color: var(--smrt-red);
+  margin-top: -8px;
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.complaint-submit-btn {
+  background: #D42E12;
+}
+
+.complaint-submit-btn:hover:not(:disabled) {
+  background: #B82610;
 }
 
 @media (max-width: 768px) {

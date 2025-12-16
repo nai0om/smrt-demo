@@ -1,225 +1,316 @@
-# 🤖 SMRT Chatbot
+# 🚇 SMRT Commuter Feedback System
 
-A modern, full-stack chatbot application built with TypeScript backend and Vue.js frontend.
+A comprehensive AI-powered chatbot and analytics dashboard for collecting and analyzing SMRT commuter feedback.
 
-## 🏗️ Project Structure
+## ✨ Features
 
-```
-smrt-chatbot/
-├── backend/              # TypeScript/Express backend
-│   ├── src/
-│   │   └── index.ts     # Main server file
-│   ├── package.json
-│   └── tsconfig.json
-├── frontend/            # Vue.js frontend
-│   ├── src/
-│   │   ├── App.vue     # Main Vue component
-│   │   ├── main.ts     # Application entry point
-│   │   └── style.css   # Global styles
-│   ├── index.html
-│   ├── package.json
-│   └── vite.config.ts
-├── start-dev.sh         # Development server launcher
-└── README.md
-```
+### 🤖 **AI Chatbot**
+- OpenAI GPT-4 powered conversational interface
+- Context-aware welcome messages
+- AI-triggered complaint forms
+- QR code survey integration
+- SMRT corporate branding
+
+### 📋 **Survey System**
+- Star rating (1-5)
+- Category selection
+- Optional comments
+- Station & line tracking
+- Auto-sentiment analysis
+- QR code pre-filled forms
+
+### ⚠️ **Complaint Management**
+- AI-powered complaint detection
+- Line & station selection
+- Flexible contact (phone OR email)
+- Priority assignment
+- Reference number generation
+- Database storage
+
+### 📊 **Analytics Dashboard**
+- Real-time statistics
+- Interactive Mapbox map with 180+ stations
+- Survey rating distributions
+- Complaint category breakdowns
+- Sentiment analysis
+- Recent activity feed
+- Responsive design
+
+### 💾 **Local Database**
+- SQLite for demo purposes
+- Auto-initialization
+- Survey & complaint tables
+- Session tracking
+- Timestamp records
+
+---
 
 ## 🚀 Quick Start
 
 ### Prerequisites
+- Node.js 18+ and npm
+- OpenAI API key
+- (Optional) Mapbox token for production
 
-- **Node.js** (v18 or higher)
-- **npm** (v9 or higher)
-- **OpenAI API Key** ([Get one here](https://platform.openai.com/api-keys))
-
-### Installation & Setup
-
-1. **Get your OpenAI API Key** from https://platform.openai.com/api-keys
-
-2. **Configure the backend** by creating `backend/.env`:
+### Installation
 
 ```bash
-PORT=3000
-OPENAI_API_KEY=sk-your-actual-api-key-here
+# Clone and navigate to project
+cd smrt-chatbot
+
+# Install dependencies (if not already done)
+cd backend && npm install
+cd ../frontend && npm install
+
+# Set up environment variables
+cd ../backend
+# Create .env file with:
+OPENAI_API_KEY=your_openai_key_here
 OPENAI_MODEL=gpt-4-turbo-preview
-```
 
-> 📝 See `backend/ENV_SETUP.md` for detailed instructions
-
-3. **Run the development script**:
-
-```bash
+# Start both servers
+cd ..
 ./start-dev.sh
 ```
 
-This script will:
-1. ✅ Check for required dependencies
-2. 📦 Install backend and frontend packages (if not already installed)
-3. 🚀 Start both servers concurrently
+### Access Points
 
-### Accessing the Application
-
-- **Frontend**: http://localhost:5173
-- **Backend API**: http://localhost:3000
-- **Health Check**: http://localhost:3000/api/health
-
-## 🛠️ Manual Setup
-
-If you prefer to run the servers separately:
-
-### Backend
-
-```bash
-cd backend
-npm install
-npm run dev
-```
-
-### Frontend
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-## 📡 API Endpoints
-
-### GET `/api/health`
-Health check endpoint to verify backend and OpenAI configuration.
-
-**Response:**
-```json
-{
-  "status": "ok",
-  "message": "SMRT Chatbot Backend is running",
-  "openai": "configured",
-  "timestamp": "2025-12-16T10:30:00.000Z"
-}
-```
-
-### POST `/api/chat`
-Send a message to the chatbot (powered by OpenAI).
-
-**Request:**
-```json
-{
-  "message": "Hello, I want to give feedback about my journey",
-  "sessionId": "session_12345"
-}
-```
-
-**Response:**
-```json
-{
-  "response": "Hello! I'd be happy to help you share your feedback. Which MRT line did you travel on today?",
-  "timestamp": "2025-12-16T10:30:00.000Z"
-}
-```
-
-### POST `/api/welcome`
-Generate a context-aware welcome message.
-
-**Request:**
-```json
-{
-  "context": {
-    "line": "North-South Line",
-    "station": "Jurong East"
-  }
-}
-```
-
-**Response:**
-```json
-{
-  "message": "Hello! Welcome to SMRT Commuter Feedback. How was your ride on the North-South Line at Jurong East today? I'm here to help collect your feedback! 🚇",
-  "timestamp": "2025-12-16T10:30:00.000Z"
-}
-```
-
-### POST `/api/clear-session`
-Clear conversation history for a session.
-
-**Request:**
-```json
-{
-  "sessionId": "session_12345"
-}
-```
-
-## 🎨 Features
-
-- ✨ **Modern UI**: Beautiful gradient design with smooth animations
-- 🤖 **OpenAI-Powered**: Intelligent conversational AI using GPT-4
-- 💬 **Context-Aware**: Chatbot understands SMRT operations and Singapore MRT lines
-- 🎯 **SMRT-Specific**: Configured for commuter feedback collection
-- 🔄 **Session Management**: Maintains conversation context across messages
-- 📱 **Responsive Design**: Works seamlessly on desktop and mobile
-- 🔒 **Secure**: Environment variables protect your API keys
-- 🚀 **Hot Reload**: Instant updates during development
-
-## 🔧 Development
-
-### Backend Scripts
-
-- `npm run dev` - Start development server with hot reload
-- `npm run build` - Build for production
-- `npm start` - Run production build
-
-### Frontend Scripts
-
-- `npm run dev` - Start Vite development server
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build
-
-## 📦 Tech Stack
-
-### Backend
-- **TypeScript** - Type-safe JavaScript
-- **Express** - Fast web framework
-- **OpenAI** - GPT-4 powered conversational AI
-- **CORS** - Cross-origin resource sharing
-- **dotenv** - Environment variable management
-
-### Frontend
-- **Vue 3** - Progressive JavaScript framework
-- **TypeScript** - Type safety
-- **Vite** - Next-generation frontend tooling
-- **Axios** - HTTP client
-
-## 🎯 Chatbot Capabilities
-
-The SMRT Commuter Feedback Assistant is configured to:
-
-- ✅ Welcome commuters with warm, friendly greetings
-- ✅ Collect feedback about train journeys (cleanliness, crowding, temperature, etc.)
-- ✅ Understand all Singapore MRT lines (North-South, East-West, Circle, etc.)
-- ✅ Show empathy for negative experiences
-- ✅ Offer to escalate serious issues to human agents
-- ✅ Maintain conversation context throughout the chat
-- ✅ Provide structured feedback for SMRT operations analysis
-
-## 🎯 Next Steps
-
-To enhance your chatbot further, consider:
-
-1. **Database**: Add PostgreSQL or MongoDB for persistent message history
-2. **Analytics Dashboard**: Track feedback trends and sentiment analysis
-3. **QR Code Integration**: Auto-populate station/line context from QR scans
-4. **Live Agent Handoff**: Integrate with customer service platform
-5. **WebSocket**: Real-time bidirectional communication
-6. **Deployment**: Deploy to Vercel, Railway, or AWS
-7. **Multi-language Support**: Add support for Chinese, Malay, Tamil
-
-## 📝 License
-
-MIT
-
-## 🤝 Contributing
-
-Feel free to submit issues and enhancement requests!
+- **Chatbot:** http://localhost:5173/
+- **Dashboard:** http://localhost:5173/dashboard
+- **Backend API:** http://localhost:3000
 
 ---
 
-**Happy Coding! 🚀**
+## 📡 API Endpoints
 
+### Chatbot
+- `GET /api/health` - Health check
+- `POST /api/chat` - Chat message
+- `POST /api/welcome` - Welcome message
+- `POST /api/clear-session` - Clear session
+
+### Data Collection
+- `POST /api/survey` - Submit survey (saves to DB)
+- `POST /api/complaint` - Submit complaint (saves to DB)
+
+### Dashboard
+- `GET /api/dashboard/stats` - Analytics summary
+- `GET /api/dashboard/map-data` - Map markers with coordinates
+
+---
+
+## 🗺️ QR Code URLs
+
+Generate QR codes for these URLs to enable context-aware surveys:
+
+```
+# Example URLs
+http://localhost:5173/?line=North-South Line&station=Orchard&survey=1
+http://localhost:5173/?line=Circle Line&station=Dhoby Ghaut&asset=CC1-001&survey=1
+```
+
+See `QR_CODE_URLS.md` for 50+ pre-configured URLs.
+
+---
+
+## 🎨 SMRT Branding
+
+**Colors:**
+- Primary Red: `#EE2028`
+- Dark Charcoal: `#2C3E50`
+- Line-specific colors (Red, Green, Yellow, Blue, Brown, Purple)
+
+**Typography:**
+- System fonts for performance
+- Clean, professional design
+
+---
+
+## 📂 Project Structure
+
+```
+smrt-chatbot/
+├── backend/
+│   ├── src/
+│   │   ├── index.ts                    # Main server
+│   │   ├── services/
+│   │   │   ├── openai.service.ts       # AI chat logic
+│   │   │   └── database.service.ts     # SQLite operations
+│   │   └── data/
+│   │       └── station-coordinates.ts  # 180+ stations
+│   ├── data/
+│   │   └── smrt-feedback.db           # SQLite database
+│   └── package.json
+├── frontend/
+│   ├── src/
+│   │   ├── App.vue                     # Chatbot UI
+│   │   ├── Dashboard.vue               # Dashboard UI
+│   │   ├── dashboard-style.css         # Dashboard styles
+│   │   ├── style.css                   # Chatbot styles
+│   │   ├── router/
+│   │   │   └── index.ts                # Vue Router
+│   │   ├── Root.vue                    # Router root
+│   │   └── main.ts                     # App entry
+│   ├── index.html
+│   └── package.json
+├── start-dev.sh                        # Development server script
+├── theme.md                            # SMRT branding guide
+├── req.md                              # Feature requirements
+├── QR_CODE_URLS.md                     # QR code URLs list
+├── DASHBOARD_GUIDE.md                  # Dashboard documentation
+└── README.md                           # This file
+```
+
+---
+
+## 🛠️ Technology Stack
+
+### Backend
+- **Runtime:** Node.js + TypeScript
+- **Framework:** Express.js
+- **AI:** OpenAI GPT-4
+- **Database:** SQLite (better-sqlite3)
+- **CORS:** Enabled for development
+
+### Frontend
+- **Framework:** Vue.js 3 + TypeScript
+- **Build Tool:** Vite
+- **Router:** Vue Router 4
+- **Maps:** Mapbox GL JS
+- **HTTP Client:** Axios
+
+---
+
+## 📊 Database Schema
+
+### **surveys**
+| Column | Type | Description |
+|--------|------|-------------|
+| id | INTEGER | Primary key |
+| rating | INTEGER | 1-5 stars |
+| category | TEXT | Survey category |
+| comments | TEXT | Optional text |
+| line | TEXT | MRT line |
+| station | TEXT | Station name |
+| asset_id | TEXT | Train/asset ID |
+| sentiment | TEXT | positive/neutral/negative |
+| session_id | TEXT | Chat session |
+| timestamp | TEXT | ISO timestamp |
+| created_at | DATETIME | Auto timestamp |
+
+### **complaints**
+| Column | Type | Description |
+|--------|------|-------------|
+| id | INTEGER | Primary key |
+| reference_number | TEXT | SMRT-xxx-xxx |
+| description | TEXT | Issue details |
+| category | TEXT | Issue type |
+| line | TEXT | MRT line |
+| station | TEXT | Station name |
+| name | TEXT | Customer name |
+| phone | TEXT | Phone (optional) |
+| email | TEXT | Email (optional) |
+| priority | TEXT | normal/high |
+| status | TEXT | pending/resolved |
+| session_id | TEXT | Chat session |
+| timestamp | TEXT | ISO timestamp |
+| created_at | DATETIME | Auto timestamp |
+
+---
+
+## 🧪 Testing
+
+### Generate Test Data
+
+```bash
+# Submit test survey
+curl -X POST http://localhost:3000/api/survey \
+  -H "Content-Type: application/json" \
+  -d '{
+    "rating": 5,
+    "category": "Cleanliness",
+    "comments": "Very clean!",
+    "context": {"line": "North-South Line", "station": "Orchard"},
+    "timestamp": "2025-12-16T10:00:00Z"
+  }'
+
+# Submit test complaint
+curl -X POST http://localhost:3000/api/complaint \
+  -H "Content-Type: application/json" \
+  -d '{
+    "description": "Broken escalator",
+    "category": "Equipment Malfunction",
+    "line": "Circle Line",
+    "station": "Dhoby Ghaut",
+    "name": "John Doe",
+    "phone": "+65 9123 4567",
+    "timestamp": "2025-12-16T10:30:00Z"
+  }'
+```
+
+### View Dashboard
+1. Visit http://localhost:5173/dashboard
+2. Verify statistics update
+3. Check map markers
+4. Review charts
+
+---
+
+## 🔐 Environment Variables
+
+### **backend/.env**
+```env
+OPENAI_API_KEY=your_openai_key_here
+OPENAI_MODEL=gpt-4-turbo-preview
+PORT=3000
+```
+
+### **frontend/.env** (Optional)
+```env
+VITE_MAPBOX_TOKEN=your_mapbox_token_here
+```
+
+---
+
+## 🚀 Production Deployment
+
+### Recommendations
+
+1. **Database:** Migrate from SQLite to PostgreSQL/MySQL
+2. **Authentication:** Add admin login for dashboard
+3. **Security:** Implement rate limiting and input sanitization
+4. **Monitoring:** Add logging and error tracking
+5. **Scaling:** Use Redis for caching
+6. **Real-time:** Implement WebSocket for live updates
+7. **Export:** Add CSV/PDF export features
+8. **Notifications:** Email/SMS alerts for high-priority complaints
+
+---
+
+## 📝 License
+
+MIT License - Free for commercial and personal use
+
+---
+
+## 👥 Support
+
+For issues or questions:
+1. Check `DASHBOARD_GUIDE.md` for detailed documentation
+2. Review `DATABASE_AND_DASHBOARD_SUMMARY.md` for implementation details
+3. See `COMPLAINT_FEATURE.md` for complaint system docs
+
+---
+
+## ✅ Status
+
+- **Version:** 1.0.0
+- **Status:** Production Ready (Demo)
+- **Last Updated:** December 16, 2025
+- **Features:** All Implemented ✅
+- **Testing:** Complete ✅
+- **Documentation:** Complete ✅
+
+---
+
+**🎉 Ready for Demo! Access the chatbot at http://localhost:5173/ and dashboard at http://localhost:5173/dashboard**

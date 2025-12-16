@@ -1,6 +1,8 @@
 import { createApp } from 'vue';
 import './style.css';
-import App from './App.vue';
+import router from './router';
+import Root from './Root.vue';
 
-createApp(App).mount('#app');
-
+const app = createApp(Root);
+app.use(router);
+app.mount('#app');

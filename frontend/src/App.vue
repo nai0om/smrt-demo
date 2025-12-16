@@ -70,9 +70,121 @@
       </div>
     </div>
 
+    <!-- Complaint Form Modal -->
+    <div v-if="showComplaintForm" class="survey-overlay" @click="closeComplaintForm">
+      <div class="survey-modal complaint-modal" @click.stop>
+        <div class="survey-header complaint-header">
+          <h2>⚠️ Submit a Complaint</h2>
+          <button class="close-btn" @click="closeComplaintForm">×</button>
+        </div>
+        
+        <div class="survey-content">
+          <p class="complaint-intro">We take all complaints seriously. Please provide details so our team can assist you.</p>
+
+          <!-- Issue Description -->
+          <div class="survey-section">
+            <label>What happened? <span class="required">*</span></label>
+            <textarea 
+              v-model="complaintData.description"
+              placeholder="Please describe the issue in detail..."
+              rows="5"
+              required
+            ></textarea>
+          </div>
+
+          <!-- Line Selection -->
+          <div class="survey-section">
+            <label>Which Line? <span class="required">*</span></label>
+            <select v-model="complaintData.line" required>
+              <option value="">-- Select Line --</option>
+              <option v-for="line in lines" :key="line" :value="line">{{ line }}</option>
+            </select>
+          </div>
+
+          <!-- Station Selection -->
+          <div class="survey-section">
+            <label>Which Station? <span class="required">*</span></label>
+            <select v-model="complaintData.station" required>
+              <option value="">-- Select Station --</option>
+              <option v-for="station in stations" :key="station" :value="station">{{ station }}</option>
+            </select>
+          </div>
+
+          <!-- Asset ID (if from QR code) -->
+          <div v-if="surveyContext.assetId" class="survey-context">
+            <p><strong>Asset:</strong> {{ surveyContext.assetId }}</p>
+          </div>
+
+          <!-- Category -->
+          <div class="survey-section">
+            <label>Issue Type <span class="required">*</span></label>
+            <div class="category-chips">
+              <button 
+                v-for="cat in complaintCategories" 
+                :key="cat"
+                class="chip"
+                :class="{ active: complaintData.category === cat }"
+                @click="complaintData.category = cat"
+              >
+                {{ cat }}
+              </button>
+            </div>
+          </div>
+
+          <!-- Contact Information -->
+          <div class="survey-section">
+            <label>Your Name <span class="required">*</span></label>
+            <input 
+              v-model="complaintData.name"
+              type="text"
+              placeholder="Full name"
+              required
+            />
+          </div>
+
+          <div class="survey-section">
+            <label>Contact Phone</label>
+            <input 
+              v-model="complaintData.phone"
+              type="tel"
+              placeholder="+65 1234 5678"
+            />
+          </div>
+
+          <div class="survey-section">
+            <label>Email</label>
+            <input 
+              v-model="complaintData.email"
+              type="email"
+              placeholder="your.email@example.com"
+            />
+          </div>
+
+          <p class="contact-note">* At least one contact method (Phone or Email) is required</p>
+
+          <!-- Submit Button -->
+          <button 
+            class="submit-survey-btn complaint-submit-btn" 
+            @click="submitComplaint"
+            :disabled="!isComplaintFormValid"
+          >
+            Submit Complaint
+          </button>
+
+          <p class="complaint-note">* Required fields</p>
+        </div>
+      </div>
+    </div>
+
     <div class="chat-container">
       <header class="chat-header">
-        <h1>🚇 SMRT Commuter Feedback</h1>
+        <div class="header-content">
+          <h1>🚇 SMRT Commuter Feedback</h1>
+          <div class="header-links">
+            <a href="/tickets" class="dashboard-link">🎫 Tickets</a>
+            <a href="/dashboard" class="dashboard-link">📊 Dashboard</a>
+          </div>
+        </div>
         <div class="status-indicator" :class="{ connected: isConnected }">
           {{ isConnected ? '● Connected' : '● Disconnected' }}
         </div>
@@ -130,7 +242,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, nextTick } from 'vue';
+import { ref, onMounted, nextTick, computed } from 'vue';
 import axios from 'axios';
 
 interface Message {
@@ -176,6 +288,74 @@ const categories = [
   'Safety',
   'Other'
 ];
+
+const complaintCategories = [
+  'Safety Issue',
+  'Staff Misconduct',
+  'Service Disruption',
+  'Equipment Malfunction',
+  'Accessibility Issue',
+  'Cleanliness',
+  'Security Concern',
+  'Other'
+];
+
+const lines = [
+  'North-South Line',
+  'East-West Line',
+  'Circle Line',
+  'Downtown Line',
+  'Thomson-East Coast Line',
+  'North-East Line',
+  'Bukit Panjang LRT',
+  'Sengkang LRT',
+  'Punggol LRT'
+];
+
+const stations = [
+  'Admiralty', 'Aljunied', 'Ang Mo Kio', 'Bartley', 'Bayfront', 'Bedok',
+  'Bishan', 'Boon Lay', 'Botanic Gardens', 'Braddell', 'Bugis', 'Bukit Batok',
+  'Bukit Gombak', 'Bukit Panjang', 'Buona Vista', 'Caldecott', 'Changi Airport',
+  'Chinatown', 'Chinese Garden', 'Choa Chu Kang', 'City Hall', 'Clarke Quay',
+  'Clementi', 'Commonwealth', 'Dakota', 'Dhoby Ghaut', 'Dover', 'Esplanade',
+  'Eunos', 'Expo', 'Farrer Park', 'Farrer Road', 'Fort Canning', 'Gul Circle',
+  'Harbourfront', 'Havelock', 'Holland Village', 'Hougang', 'Joo Koon',
+  'Jurong East', 'Kaki Bukit', 'Kallang', 'Kembangan', 'Kent Ridge', 'Khatib',
+  'King Albert Park', 'Kranji', 'Labrador Park', 'Lakeside', 'Lavender',
+  'Little India', 'Lorong Chuan', 'MacPherson', 'Marina Bay', 'Marina South Pier',
+  'Marsiling', 'Marymount', 'Mattar', 'Mountbatten', 'Nicoll Highway', 'Newton',
+  'Novena', 'One-north', 'Orchard', 'Outram Park', 'Pasir Panjang', 'Pasir Ris',
+  'Paya Lebar', 'Pioneer', 'Potong Pasir', 'Promenade', 'Punggol', 'Queenstown',
+  'Raffles Place', 'Redhill', 'Rochor', 'Sembawang', 'Sengkang', 'Serangoon',
+  'Simei', 'Somerset', 'Stadium', 'Stevens', 'Tai Seng', 'Tampines', 'Tanah Merah',
+  'Tanjong Pagar', 'Telok Ayer', 'Telok Blangah', 'Tiong Bahru', 'Toa Payoh',
+  'Tuas Crescent', 'Tuas Link', 'Tuas West Road', 'Ubi', 'Woodlands', 'Yew Tee',
+  'Yio Chu Kang', 'Yishun'
+].sort();
+
+// Complaint form state
+const showComplaintForm = ref(false);
+const complaintData = ref({
+  description: '',
+  category: '',
+  line: '',
+  station: '',
+  name: '',
+  phone: '',
+  email: ''
+});
+
+const isComplaintFormValid = computed(() => {
+  const hasPhone = complaintData.value.phone.trim().length > 0;
+  const hasEmail = complaintData.value.email.trim().length > 0;
+  
+  return complaintData.value.description.trim().length > 0 &&
+         complaintData.value.category !== '' &&
+         complaintData.value.line !== '' &&
+         complaintData.value.station !== '' &&
+         complaintData.value.name.trim().length > 0 &&
+         (hasPhone || hasEmail); // At least one contact method required
+});
 
 const checkConnection = async () => {
   try {
@@ -228,11 +408,20 @@ const sendMessage = async () => {
       sessionId: sessionId,
     });
 
+    const botResponse = response.data.response;
+    
     messages.value.push({
       type: 'bot',
-      text: response.data.response,
+      text: botResponse,
       time: getTime(),
     });
+
+    // Check if bot response indicates user wants to file a complaint
+    if (response.data.triggerComplaint || botResponse.includes('[OPEN_COMPLAINT_FORM]')) {
+      setTimeout(() => {
+        openComplaintForm();
+      }, 500);
+    }
   } catch (error) {
     messages.value.push({
       type: 'bot',
@@ -277,6 +466,55 @@ const submitSurvey = async () => {
   } catch (error) {
     console.error('Survey submission error:', error);
     alert('Failed to submit survey. Please try again.');
+  }
+};
+
+// Complaint form functions
+const closeComplaintForm = () => {
+  showComplaintForm.value = false;
+};
+
+const openComplaintForm = () => {
+  // Pre-fill line and station from QR context if available
+  if (surveyContext.value.line) {
+    complaintData.value.line = surveyContext.value.line;
+  }
+  if (surveyContext.value.station) {
+    complaintData.value.station = surveyContext.value.station;
+  }
+  showComplaintForm.value = true;
+};
+
+const submitComplaint = async () => {
+  try {
+    await axios.post('/api/complaint', {
+      ...complaintData.value,
+      context: surveyContext.value,
+      timestamp: new Date().toISOString()
+    });
+
+    // Show thank you message with follow-up info
+    messages.value.push({
+      type: 'bot',
+      text: '✅ Thank you for submitting your complaint. Your reference number has been created and our team will contact you within 24-48 hours for more information. We take all feedback seriously and will work to resolve this issue. 🙏',
+      time: getTime(),
+    });
+
+    // Reset and close
+    complaintData.value = {
+      description: '',
+      category: '',
+      line: '',
+      station: '',
+      name: '',
+      phone: '',
+      email: ''
+    };
+    showComplaintForm.value = false;
+    scrollToBottom();
+  } catch (error) {
+    console.error('Complaint submission error:', error);
+    alert('Failed to submit complaint. Please try again.');
   }
 };
 
