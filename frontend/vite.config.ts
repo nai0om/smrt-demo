@@ -12,6 +12,9 @@ export default defineConfig({
       },
     },
   },
+  // Vite automatically copies files from 'public' folder to build output
+  // This includes our service worker (sw.js) for map tile caching
+  publicDir: 'public',
 });
 
 
