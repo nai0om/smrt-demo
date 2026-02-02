@@ -163,3 +163,4 @@ lsof -ti :5173 | xargs kill -9
 **Everything is ready to go! Just add your OpenAI API key and start chatting! 🚀**
 
 
+

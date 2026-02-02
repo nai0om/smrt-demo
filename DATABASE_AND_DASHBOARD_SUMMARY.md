@@ -370,3 +370,4 @@ SELECT COUNT(*) as total, AVG(rating) as avg_rating FROM surveys;
 **🎊 The SMRT Feedback Dashboard is now live and ready for demo!** 🎊
 
 
+
