@@ -1,6 +1,7 @@
 import express, { Request, Response } from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import path from 'path';
 
 dotenv.config();
 
@@ -17,6 +18,10 @@ const conversationStore = new Map<string, any[]>();
 // Middleware
 app.use(cors());
 app.use(express.json());
+
+// Serve static files from public folder (frontend build)
+const publicPath = path.join(__dirname, '..', 'public');
+app.use(express.static(publicPath));
 
 // Routes
 app.get('/api/health', (req: Request, res: Response) => {
@@ -332,8 +337,18 @@ app.patch('/api/tickets/complaint/:id', (req: Request, res: Response) => {
   }
 });
 
+// Serve frontend for all non-API routes (SPA support)
+app.get('*', (req: Request, res: Response) => {
+  const indexPath = path.join(publicPath, 'index.html');
+  res.sendFile(indexPath, (err) => {
+    if (err) {
+      res.status(404).json({ error: 'Not found' });
+    }
+  });
+});
+
 app.listen(PORT, () => {
-  console.log(`🚀 Backend server is running on http://localhost:${PORT}`);
+  console.log(`🚀 Server is running on http://localhost:${PORT}`);
   console.log(`📡 API endpoints:`);
   console.log(`   - GET  /api/health`);
   console.log(`   - POST /api/chat`);
@@ -346,7 +361,8 @@ app.listen(PORT, () => {
   console.log(`   - GET  /api/tickets`);
   console.log(`   - GET  /api/tickets/:type/:id`);
   console.log(`   - PATCH /api/tickets/complaint/:id`);
-  
+  console.log(`🌐 Frontend served from: ${publicPath}`);
+
   if (!process.env.OPENAI_API_KEY || process.env.OPENAI_API_KEY === 'your_openai_api_key_here') {
     console.log(`\n⚠️  WARNING: OpenAI API key not configured!`);
     console.log(`   Please add your API key to backend/.env file:`);
